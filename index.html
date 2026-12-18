@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="minimal">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IKEssentials v1.1.0 — 官方文档</title>
+<style>
+  :root, [data-theme="minimal"] {
+    --bg: #ffffff;
+    --bg-subtle: #f8fafc;
+    --bg-elev: rgba(255, 255, 255, 0.82);
+    --bg-card: #ffffff;
+    --bg-code: #f1f5f9;
+    --border: rgba(15, 23, 42, 0.08);
+    --border-hover: rgba(15, 23, 42, 0.16);
+    --text: #0f172a;
+    --text-2: #475569;
+    --text-3: #94a3b8;
+    --accent: #0f766e;
+    --accent-2: #0284c7;
+    --accent-soft: rgba(15, 118, 110, 0.08);
+    --glow-1: rgba(14, 165, 233, 0.12);
+    --glow-2: rgba(20, 184, 166, 0.10);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.10);
+    --shadow-lg: 0 24px 60px -15px rgba(15, 23, 42, 0.18);
+    --code-text: #0f766e;
+    --badge-admin-bg: rgba(239, 68, 68, 0.09);
+    --badge-admin-fg: #dc2626;
+  }
+
+  [data-theme="guyun"] {
+    --bg: #0c0f11;
+    --bg-subtle: #111619;
+    --bg-elev: rgba(12, 15, 17, 0.80);
+    --bg-card: #141a1e;
+    --bg-code: #0e1316;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(226, 184, 87, 0.34);
+    --text: #f1f5f9;
+    --text-2: #94a3b8;
+    --text-3: #64748b;
+    --accent: #e2b857;
+    --accent-2: #48d0ac;
+    --accent-soft: rgba(226, 184, 87, 0.12);
+    --glow-1: rgba(226, 184, 87, 0.14);
+    --glow-2: rgba(72, 208, 172, 0.11);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    --shadow-lg: 0 28px 70px -18px rgba(0, 0, 0, 0.75);
+    --code-text: #48d0ac;
+    --badge-admin-bg: rgba(248, 113, 113, 0.14);
+    --badge-admin-fg: #fca5a5;
+  }
+
+  [data-theme="obsidian"] {
+    --bg: #09080f;
+    --bg-subtle: #100e1a;
+    --bg-elev: rgba(9, 8, 15, 0.80);
+    --bg-card: #131120;
+    --bg-code: #0c0a15;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(168, 85, 247, 0.38);
+    --text: #f5f3ff;
+    --text-2: #a19bb8;
+    --text-3: #6b6584;
+    --accent: #c084fc;
+    --accent-2: #38bdf8;
+    --accent-soft: rgba(192, 132, 252, 0.14);
+    --glow-1: rgba(168, 85, 247, 0.16);
+    --glow-2: rgba(56, 189, 248, 0.12);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 28px 70px -18px rgba(0, 0, 0, 0.8);
+    --code-text: #38bdf8;
+    --badge-admin-bg: rgba(251, 113, 133, 0.15);
+    --badge-admin-fg: #fda4af;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
+  }
+
+  /* Reading Progress */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    z-index: 100;
+    transition: width 0.08s linear;
+  }
+
+  /* Ambient Hero Glow */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(620px 360px at 78% -4%, var(--glow-1), transparent 70%),
+      radial-gradient(520px 340px at 22% 8%, var(--glow-2), transparent 72%);
+    transition: opacity 0.4s ease;
+  }
+
+  /* Header */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 24px;
+    background: var(--bg-elev);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 12.5px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px var(--glow-1);
+  }
+  .ver-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+
+  .search-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text-2);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .search-trigger:hover {
+    border-color: var(--border-hover);
+    color: var(--text);
+  }
+  .kbd {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-3);
+  }
+
+  .theme-seg {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    gap: 2px;
+  }
+  .theme-seg button {
+    border: none;
+    background: transparent;
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .theme-seg button.active {
+    background: var(--bg-card);
+    color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+  .mobile-btn {
+    display: none;
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text);
+    cursor: pointer;
+    place-items: center;
+  }
+
+  /* Layout */
+  .shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+    padding: 28px 16px 32px;
+    border-right: 1px solid var(--border);
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .side-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    padding: 0 12px;
+    margin: 18px 0 6px;
+  }
+  .side-label:first-child { margin-top: 0; }
+  .side-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-2);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    margin-bottom: 2px;
+  }
+  .side-link:hover { color: var(--text); background: var(--bg-subtle); }
+  .side-link.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 600;
+  }
+  .side-link.active::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 6px; bottom: 6px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--accent);
+  }
+  .side-num {
+    font-size: 11px;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Content */
+  .content {
+    padding: 40px 48px 96px;
+    max-width: 960px;
+    min-width: 0;
+  }
+
+  /* Hero */
+  .hero {
+    padding-bottom: 36px;
+    margin-bottom: 44px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.18;
+    margin-bottom: 14px;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-lead {
+    font-size: 15.5px;
+    color: var(--text-2);
+    max-width: 680px;
+    margin-bottom: 24px;
+  }
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .metric {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  }
+  .metric:hover { transform: translateY(-2px); border-color: var(--border-hover); }
+  .metric strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .metric span { font-size: 12px; color: var(--text-2); }
+
+  .core-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill-meta {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    background: var(--bg-card);
+  }
+
+  /* Section */
+  section {
+    scroll-margin-top: 84px;
+    margin-bottom: 56px;
+  }
+  .sec-title {
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .sec-sub {
+    font-size: 14px;
+    color: var(--text-2);
+    margin-bottom: 20px;
+  }
+
+  /* Steps */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .step-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .step-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+  .step-num {
+    width: 24px; height: 24px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    margin-bottom: 10px;
+  }
+  .step-card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 6px; }
+  .step-card p { font-size: 13px; color: var(--text-2); }
+
+  /* Code block */
+  .code-block {
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .code-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-3);
+    font-family: ui-monospace, SFMono-Regular, monospace;
+  }
+  .code-block pre {
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  code.inline {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--bg-code);
+    color: var(--code-text);
+  }
+
+  .btn-copy {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-2);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .btn-copy:hover { color: var(--accent); border-color: var(--border-hover); }
+
+  /* Filter Bar */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .input-box {
+    flex: 1 1 220px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .input-box:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--border-hover); }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  [data-theme="guyun"] .tab-btn.active,
+  [data-theme="obsidian"] .tab-btn.active { color: #0a0c0e; }
+
+  /* Clean List Cards for Modules */
+  .mod-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .mod-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .mod-item:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+  .mod-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mod-cat { font-size: 11px; color: var(--text-3); font-weight: 600; }
+  .mod-item p { font-size: 12.5px; color: var(--text-2); }
+
+  /* Clean Table */
+  .table-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-card);
+  }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  th {
+    background: var(--bg-subtle);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  tbody tr { transition: background-color 0.15s ease; }
+  tbody tr:hover { background: var(--bg-subtle); }
+  tbody tr:last-child td { border-bottom: none; }
+  .cmd-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--code-text);
+    background: var(--bg-code);
+    padding: 3px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .cmd-pill:hover { border-color: var(--border-hover); }
+  .perm-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .perm-use { background: var(--accent-soft); color: var(--accent); }
+  .perm-admin { background: var(--badge-admin-bg); color: var(--badge-admin-fg); }
+
+  /* Feature Showcase Panels */
+  .panel {
+    display: none;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .panel.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .panel h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .panel p { font-size: 13.5px; color: var(--text-2); margin-bottom: 12px; }
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .mini-tile {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+  }
+  .mini-tile strong { display: block; font-size: 13px; margin-bottom: 2px; }
+  .mini-tile span { font-size: 11.5px; color: var(--text-2); }
+
+  /* Live Rename Previewer */
+  .rename-preview-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .grad-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .grad-card {
+    padding: 14px 12px;
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .grad-card:hover { transform: translateY(-2px); border-color: var(--border-hover); box-shadow: var(--shadow-sm); }
+  .grad-sample { font-size: 15px; font-weight: 800; display: block; margin-bottom: 4px; }
+  .grad-name { font-size: 11px; color: var(--text-3); }
+
+  /* Two-column cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .info-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .info-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .info-card p, .info-card li { font-size: 13px; color: var(--text-2); }
+  .info-card ul { padding-left: 18px; margin-top: 6px; }
+  .info-card li { margin-bottom: 4px; }
+
+  /* Smooth Accordion FAQ */
+  .faq-list { display: flex; flex-direction: column; gap: 8px; }
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .faq-item:hover { border-color: var(--border-hover); }
+  .faq-q {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    padding: 15px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .faq-chevron {
+    width: 18px; height: 18px;
+    color: var(--text-3);
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); color: var(--accent); }
+  .faq-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .faq-item.open .faq-body { grid-template-rows: 1fr; }
+  .faq-inner {
+    overflow: hidden;
+  }
+  .faq-inner p {
+    padding: 0 18px 16px;
+    font-size: 13.5px;
+    color: var(--text-2);
+  }
+
+  /* Command Palette Modal (Ctrl+K) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(6px);
+    z-index: 80;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 10vh 16px 16px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .modal-backdrop.open { display: flex; opacity: 1; }
+  .modal {
+    width: 100%;
+    max-width: 560px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-hover);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: fadeUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-head input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14.5px;
+    outline: none;
+  }
+  .modal-results {
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 8px;
+  }
+  .modal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.14s ease;
+  }
+  .modal-row:hover { background: var(--accent-soft); }
+  .modal-row strong { font-size: 13px; color: var(--code-text); font-family: ui-monospace, monospace; }
+  .modal-row span { font-size: 12.5px; color: var(--text-2); text-align: right; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translate(-50%, 16px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 90;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--text-3);
+  }
+
+  @media (max-width: 960px) {
+    .shell { grid-template-columns: 1fr; }
+    .mobile-btn { display: grid; }
+    .sidebar {
+      position: fixed;
+      top: 60px; left: 0;
+      width: 260px;
+      background: var(--bg);
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 60;
+      box-shadow: var(--shadow-lg);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .content { padding: 28px 18px 72px; }
+    .hero-metrics, .steps, .mod-grid, .grid-2, .mini-grid, .grad-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .search-trigger span.label-txt, .search-trigger .kbd { display: none; }
+  }
+  @media (max-width: 560px) {
+    .steps, .mod-grid, .grid-2 { grid-template-columns: 1fr; }
+    .mini-grid, .grad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="ambient"></div>
+
+<header class="header">
+  <div class="header-left">
+    <button class="mobile-btn" id="mobileBtn" type="button" aria-label="打开目录">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="logo" href="#overview">
+      <span class="logo-mark">IK</span>
+      <span>IKEssentials</span>
+      <span class="ver-tag">v1.1.0</span>
+    </a>
+  </div>
+  <div class="header-right">
+    <button class="search-trigger" id="openSearch" type="button">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="label-txt">快速搜索指令 / 模块</span>
+      <span class="kbd">Ctrl K</span>
+    </button>
+    <div class="theme-seg" role="group" aria-label="主题切换">
+      <button class="active" data-theme-set="minimal" type="button">极简</button>
+      <button data-theme-set="guyun" type="button">古韵</button>
+      <button data-theme-set="obsidian" type="button">黑曜</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar">
+    <div class="side-label">开始</div>
+    <a class="side-link active" href="#overview"><span>概览</span></a>
+    <a class="side-link" href="#install"><span>安装与授权</span></a>
+    <a class="side-link" href="#ui"><span>双模式 UI 与主题</span></a>
+
+    <div class="side-label">核心手册</div>
+    <a class="side-link" href="#commands"><span>指令速查</span><span class="side-num">55</span></a>
+    <a class="side-link" href="#modules"><span>功能模块</span><span class="side-num">43</span></a>
+    <a class="side-link" href="#features"><span>重点系统教程</span></a>
+
+    <div class="side-label">进阶与运维</div>
+    <a class="side-link" href="#webui"><span>WebUI 与推送</span></a>
+    <a class="side-link" href="#perms"><span>权限与 PAPI</span><span class="side-num">5 / 16</span></a>
+    <a class="side-link" href="#faq"><span>迁移、更新与 FAQ</span></a>
+  </nav>
+
+  <main class="content">
+    <div class="hero" id="overview">
+      <div class="eyebrow">✦ 作者 I IKUN2004 · 六核心原生兼容</div>
+      <h1>一站式 Minecraft Java <span>基础核心插件</span></h1>
+      <p class="hero-lead">单一轻量 JAR 替代十余个零散基础插件。原生支持 Paper 1.21.6+ Dialog 表单与 27 格主题箱子双模式交互、3 套哑光高定材质包、43 个可热开关模块与内置 WebUI 控制台。</p>
+      <div class="hero-metrics">
+        <div class="metric"><strong>43</strong><span>可热开关模块</span></div>
+        <div class="metric"><strong>55</strong><span>统一 ik* 指令</span></div>
+        <div class="metric"><strong>3 套</strong><span>74 图标哑光主题</span></div>
+        <div class="metric"><strong>16 / 5</strong><span>PAPI 变量 / 权限</span></div>
+      </div>
+      <div class="core-strip">
+        <span class="pill-meta">MC 1.20.4 – 1.21.11 / 26.x</span>
+        <span class="pill-meta">Java 21+</span>
+        <span class="pill-meta">Spigot · Paper · Purpur · PufferFish · Leaves · Folia</span>
+        <span class="pill-meta">Vault / PAPI 自动联动</span>
+      </div>
+    </div>
+
+    <!-- Install -->
+    <section id="install">
+      <h2 class="sec-title">快速安装与正版激活</h2>
+      <p class="sec-sub">零强制前置，丢进插件目录即可开服；支持 Ed25519 正版签名与 24 小时离线宽限保护。</p>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>放入核心插件</h3>
+          <p>确认服务端为 Java 21+，将 <code class="inline">IKEssentials-1.1.0.jar</code> 放入 <code class="inline">plugins/</code> 目录并启动生成配置文件。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>填入正版卡密</h3>
+          <p>打开 <code class="inline">plugins/IKEssentials/license.yml</code> 填写授权卡密并重启，游戏内 <code class="inline">/ikmenu license</code> 可查看状态。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>呼出主菜单</h3>
+          <p>进服输入 <code class="inline">/ikmenu</code>、右键「菜单指南针」或按 <code class="inline">Shift + F</code> 即可进入主菜单。</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-top">
+          <span>plugins/IKEssentials/license.yml</span>
+          <button class="btn-copy" data-copy-el="codeLicense" type="button">复制</button>
+        </div>
+        <pre id="codeLicense">license-key: "IK-XXXX-XXXX-XXXX"
+timeout-ms: 6000</pre>
+      </div>
+    </section>
+
+    <!-- UI & Themes -->
+    <section id="ui">
+      <h2 class="sec-title">双模式 UI 与三套高定材质包</h2>
+      <p class="sec-sub">点击页面右上角可实时预览本插件三套主题配色；未加载材质包自动回退原版渲染，绝不乱码。</p>
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>原生 Dialog 表单 + 27 格箱子双模式</h3>
+          <ul>
+            <li><strong>Dialog 模式</strong>：Paper 1.21.6+ 原生表单弹窗，支持输入框与分组按钮；低版本自动回退箱子 GUI。</li>
+            <li><strong>箱子 GUI 模式</strong>：全页面 27 格紧凑布局，Slot 8 直达领地、Slot 26 直达管理控制台。</li>
+            <li>玩家随时可用 <code class="inline">/ikmenu mode</code>、<code class="inline">/ikmenu dialog</code> 或 <code class="inline">/ikmenu chest</code> 切换。</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>三套哑光主题与零配置推送</h3>
+          <ul>
+            <li><code class="inline">/iktheme guyun</code> 古韵 · <code class="inline">obsidian</code> 黑曜 · <code class="inline">minimal</code> 极简 · <code class="inline">vanilla</code> 原版。</li>
+            <li>将主题包放入 <code class="inline">plugins/IKEssentials/packs/</code> 并填写 <code class="inline">webui.public-url</code>，即通过内置 WebUI 自动计算 SHA-1 并推送。</li>
+            <li>也支持自定义外链或客户端本地整合包（<code class="inline">assume-local-pack: true</code>）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 55 Commands -->
+    <section id="commands">
+      <h2 class="sec-title">全量 55 条指令速查</h2>
+      <p class="sec-sub">全部统一 <code class="inline">ik</code> 前缀零冲突；点击左侧指令胶囊即可一键复制。</p>
+      <div class="controls">
+        <input class="input-box" id="cmdSearch" type="text" placeholder="筛选指令或关键词（如 /ikland、改名、红包、禁言）..." />
+        <div class="tabs" id="cmdTabs">
+          <button class="tab-btn active" data-cat="all" type="button">全部 (55)</button>
+          <button class="tab-btn" data-cat="核心" type="button">核心</button>
+          <button class="tab-btn" data-cat="保护" type="button">保护</button>
+          <button class="tab-btn" data-cat="传送" type="button">传送</button>
+          <button class="tab-btn" data-cat="经济" type="button">经济</button>
+          <button class="tab-btn" data-cat="社交" type="button">社交</button>
+          <button class="tab-btn" data-cat="实用" type="button">实用</button>
+          <button class="tab-btn" data-cat="治理" type="button">治理</button>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>指令</th><th>用法</th><th>说明</th><th>权限</th></tr>
+            </thead>
+            <tbody id="cmdBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 43 Modules -->
+    <section id="modules">
+      <h2 class="sec-title">43 大核心模块（支持热开关）</h2>
+      <p class="sec-sub">在 <code class="inline">config.yml</code>、<code class="inline">/ikmenu modules</code> 或 WebUI 后台随时启停，无需重启。</p>
+      <div class="controls">
+        <input class="input-box" id="modSearch" type="text" placeholder="搜索模块键名或说明..." />
+        <div class="tabs" id="modTabs">
+          <button class="tab-btn active" data-stage="all" type="button">全部 (43)</button>
+          <button class="tab-btn" data-stage="传送" type="button">传送 (8)</button>
+          <button class="tab-btn" data-stage="经济" type="button">经济 (12)</button>
+          <button class="tab-btn" data-stage="运维" type="button">运维 (11)</button>
+          <button class="tab-btn" data-stage="监控" type="button">监控 (4)</button>
+          <button class="tab-btn" data-stage="治理" type="button">治理 (8)</button>
+        </div>
+      </div>
+      <div class="mod-grid" id="modGrid"></div>
+    </section>
+
+    <!-- Feature Deep Dive -->
+    <section id="features">
+      <h2 class="sec-title">重点特色系统</h2>
+      <p class="sec-sub">精选 4 个最核心的玩法与防熊系统，点击标签快速切换。</p>
+      <div class="tabs" id="featTabs" style="margin-bottom:14px;">
+        <button class="tab-btn active" data-panel="p-land" type="button">区块领地与防熊</button>
+        <button class="tab-btn" data-panel="p-rename" type="button">背包炫彩改名</button>
+        <button class="tab-btn" data-panel="p-eco" type="button">经济·银行·公会</button>
+        <button class="tab-btn" data-panel="p-gov" type="button">称号·禁言·墓碑·锁</button>
+      </div>
+
+      <div class="panel active" id="p-land">
+        <h3>区块领地保护（/ikland）与 1.21+ 六重防熊</h3>
+        <p>按 <code class="inline">16×16</code> 区块圈占（默认 200 金币，放弃退 50%），基础上限 16 块，公会每升 1 级全员 +4 块。专项拦截 <strong>风弹与投射物、滞留药水、盔甲架篡改、讲台取书、载具破坏、非实体画框破坏</strong>，并提供 8 项独立开关（箱子 GUI 4+4 专属图标 + 附魔流光）：</p>
+        <div class="mini-grid">
+          <div class="mini-tile"><strong>PVP 战斗</strong><span>钻石剑图标</span></div>
+          <div class="mini-tile"><strong>爆炸破坏</strong><span>TNT 图标</span></div>
+          <div class="mini-tile"><strong>红石与门</strong><span>橡木门图标</span></div>
+          <div class="mini-tile"><strong>容器开启</strong><span>箱子图标</span></div>
+          <div class="mini-tile"><strong>火焰蔓延</strong><span>打火石图标</span></div>
+          <div class="mini-tile"><strong>怪物破坏</strong><span>苦力怕头图标</span></div>
+          <div class="mini-tile"><strong>活塞推动</strong><span>活塞图标</span></div>
+          <div class="mini-tile"><strong>流体流入</strong><span>水桶图标</span></div>
+        </div>
+      </div>
+
+      <div class="panel" id="p-rename">
+        <h3>双模式背包自选改名（/ikrename）实时配色预览</h3>
+        <p>自动列出背包/快捷栏/装备栏/副手物品（自动排除菜单指南针），默认收费 50 金币。在下方输入任意物品名实时预览 8 款内置渐变，点击卡片一键复制指令：</p>
+        <div class="rename-preview-bar">
+          <input class="input-box" id="renameInput" type="text" value="轩辕神剑" maxlength="20" placeholder="输入想预览的物品名称..." />
+        </div>
+        <div class="grad-grid" id="gradGrid"></div>
+      </div>
+
+      <div class="panel" id="p-eco">
+        <h3>经济 · 银行 · 公会 · 商店联动生态</h3>
+        <p>随身钱包（Vault 互通）与个人银行（5 档升级、每 30 分钟在线生息、支持活动倍率）、公会系统（金库、驻地、频道、升级解锁全员利息与领地上限）、系统商店（银行+公会折上折 + <code class="inline">Double.isFinite</code> 防刷校验）、玩家全球集市（3% 税率、72 小时寄售与离线领收益）全面打通。</p>
+      </div>
+
+      <div class="panel" id="p-gov">
+        <h3>五端称号、禁言过滤、容器锁、死亡墓碑与智能挂机</h3>
+        <p><strong>五端称号（/iktitle）</strong>同步公屏、头顶、Tab、侧边栏与 PAPI；<strong>禁言过滤（/ikmute）</strong>带 2 秒防刷屏与动态敏感词打码/拦截；<strong>方块锁（/iklock）</strong>防炸防漏斗；<strong>死亡墓碑（/ikgrave）</strong>关闭死亡不掉落时自动封存装备 30 分钟；<strong>智能挂机（/ikafk）</strong>超时 300 秒自动免伤并暂停在线领奖计时。</p>
+      </div>
+    </section>
+
+    <!-- WebUI -->
+    <section id="webui">
+      <h2 class="sec-title">WebUI 网页后台与消息推送</h2>
+      <p class="sec-sub">默认监听 <code class="inline">127.0.0.1:8099</code>，首次启动自动生成 16 位随机 Token（<code class="inline">/ikwebui status</code> 查看）。</p>
+      <div class="code-block">
+        <div class="code-top">
+          <span>config.yml — WebUI / SMTP 工单邮件 / Webhook 群机器人</span>
+          <button class="btn-copy" data-copy-el="codeWebui" type="button">复制</button>
+        </div>
+        <pre id="codeWebui">webui:
+  bind-host: "0.0.0.0"
+  port: 8099
+  token: "CHANGE_ME"
+  public-url: "http://你的公网IP或域名:8099" # 用于 /packs/ 材质包托管
+
+feedback-email:
+  enabled: true
+  host: "smtp.qq.com"
+  port: 465
+  use-ssl: true
+  username: "你的邮箱@qq.com"
+  auth-code: "填写SMTP授权码"
+  to-email: "接收通知邮箱@qq.com"
+
+webhook:
+  enabled: true
+  type: "ONEBOT" # ONEBOT(QQ群) / DINGTALK / FEISHU / DISCORD / CUSTOM
+  url: "http://127.0.0.1:3000/send_group_msg"
+  qq-group-id: "123456789"
+  notify-ticket: true
+  notify-low-tps: true
+  tps-threshold: 16.0</pre>
+      </div>
+    </section>
+
+    <!-- Permissions & PAPI -->
+    <section id="perms">
+      <h2 class="sec-title">权限节点（5）与 PlaceholderAPI（16）</h2>
+      <p class="sec-sub">极简 5 节点开箱即用；点击任意 PAPI 变量即可一键复制。</p>
+      <div class="table-card" style="margin-bottom:16px;">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>权限节点</th><th>默认</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td><span class="cmd-pill" data-copy="ikessentials.use">ikessentials.use</span></td><td>全员</td><td>所有玩家向 <code class="inline">ik*</code> 指令与主菜单</td></tr>
+              <tr><td><span class="cmd-pill" data-copy="ikessentials.admin">ikessentials.admin</span></td><td>OP</td><td>管理控制台、WebUI、经济调账、禁言、维护、清扫、礼包/称号/地标管理</td></tr>
+              <tr><td><span class="cmd-pill" data-copy="ikessentials.bypass.cooldown">ikessentials.bypass.cooldown</span></td><td>OP</td><td>豁免随机传送等指令冷却时间</td></tr>
+              <tr><td><span class="cmd-pill" data-copy="ikessentials.bypass.delay">ikessentials.bypass.delay</span></td><td>OP</td><td>豁免传送前 3 秒站立读条</td></tr>
+              <tr><td><span class="cmd-pill" data-copy="ikessentials.weihu.bypass">ikessentials.weihu.bypass</span></td><td>OP</td><td>维护模式开启时允许直接进服</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>PAPI 变量（点击复制）</th><th>返回内容</th></tr></thead>
+            <tbody id="papiBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2 class="sec-title">迁移、自动更新与常见问题</h2>
+      <p class="sec-sub">支持 EssentialsX 一键无损迁移（<code class="inline">/ikimport ess preview</code> → <code class="inline">/ikimport ess</code>）与 <code class="inline">/ikupdate download</code> 远程热更新。</p>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" type="button">
+            <span>执行 /ikupdate download 并重启后，JAR 文件名还是 1.0.0 正常吗？</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-body"><div class="faq-inner"><p>完全正常。Spigot / Paper 的 <code class="inline">plugins/update/</code> 热替换机制会保留旧文件名，只要控制台启动横幅显示 <code class="inline">IKEssentials (IK基础核心) v1.1.0</code> 即已成功升级；如需美观，关服后手动重命名 JAR 即可。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>为什么打开菜单是箱子 GUI，而不是原生 Dialog 表单？</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-body"><div class="faq-inner"><p>原生 Dialog 表单需要 Minecraft 1.21.6+ 的服务端与客户端。低于 1.21.6 会自动平滑降级为 27 格主题箱子 GUI；1.21.6+ 玩家输入 <code class="inline">/ikmenu dialog</code> 即可切换。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>玩家拒绝下载材质包会出现乱码吗？</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-body"><div class="faq-inner"><p>不会。未加载完成或拒绝材质包时，插件会自动以原版文字与物品图标渲染，完全杜绝方块乱码。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>挂机时为什么在线奖励 /ikonline 不涨时间？</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-body"><div class="faq-inner"><p>这是防挂机刷奖设计：超过 300 秒无操作进入 AFK 状态后会自动暂停在线奖励计秒，移动或聊天退出挂机后立即恢复。</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>IKEssentials（IK基础核心）v1.1.0 · Author: I IKUN2004</span>
+      <span>按 Ctrl + K 可随时全局搜索指令与模块</span>
+    </footer>
+  </main>
+</div>
+
+<!-- Quick Search Modal -->
+<div class="modal-backdrop" id="searchModal">
+  <div class="modal" role="dialog" aria-label="全局快速搜索">
+    <div class="modal-head">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="modalInput" type="text" placeholder="输入指令、模块名或 PAPI 变量（回车或点击复制）..." />
+      <span class="kbd">ESC</span>
+    </div>
+    <div class="modal-results" id="modalResults"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+const COMMANDS = [
+  ['/ikmenu','[mode|dialog|chest|admin|reload|lang|modules|compass|license|help]','主菜单、双模式切换、管理控制台、重载、模块开关与授权','核心','use'],
+  ['/iktheme','[guyun|obsidian|minimal|vanilla]','切换古韵 / 黑曜 / 极简主题或原版样式','核心','use'],
+  ['/ikboard','','切换个人侧边栏计分板显示或隐藏','核心','use'],
+  ['/ikconfig','','打开游戏内可视化核心配置面板','核心','admin'],
+  ['/ikwebui','[status|reload|stop]','查看 WebUI 地址与 Token、重载或停止网页后台','核心','admin'],
+  ['/ikupdate','[check|download]','检查更新日志或一键热下载到 plugins/update/','核心','admin'],
+  ['/ikimport','ess [preview|overwrite]','从 EssentialsX 预览或无损导入经济、家、地标与出生点','核心','admin'],
+  ['/ikland','[claim|unclaim|info|show|trust|untrust|flag|tp|setspawn|name|welcome|map]','区块领地圈占、粒子边界、信任好友、8 项权限与周边地图','保护','use'],
+  ['/iklock','[unlock|trust|untrust|info]','锁定/解锁准星指向的箱子、木桶、潜影盒与门','保护','use'],
+  ['/ikgrave','[claim|tp|list]','查看死亡墓碑列表、传送至墓碑或一键远程取物','保护','use'],
+  ['/ikpvp','[status]','切换个人 PVP 开关或查询保护状态','保护','use'],
+  ['/ikafk','','手动进入或退出挂机保护状态','保护','use'],
+  ['/ikrtp','[世界名]','主世界 / 下界 / 末地三维度安全随机传送','传送','use'],
+  ['/iktpa','[玩家|here <玩家>|accept|deny|toggle]','玩家互传请求、邀请、接受/拒绝或免打扰','传送','use'],
+  ['/ikhome','[名称]','打开家列表或传送至指定名称的家','传送','use'],
+  ['/iksethome','[名称]','在当前位置设置家（默认 home）','传送','use'],
+  ['/ikdelhome','<名称>','删除指定名称的家','传送','use'],
+  ['/ikwarp','[名称]','打开公共地标列表或传送至地标','传送','use'],
+  ['/iksetwarp','<名称>','在当前位置创建全服公共地标','传送','admin'],
+  ['/ikdelwarp','<名称>','删除指定公共地标','传送','admin'],
+  ['/ikhub','','一键返回全服主城大厅出生点','传送','use'],
+  ['/iksethub','','将当前位置设为全服主城出生点','传送','admin'],
+  ['/ikback','','返回上一次传送或死亡前的坐标','传送','use'],
+  ['/ikdeathlog','','查看最近 7 次死亡坐标日志并点击回传','传送','use'],
+  ['/ikserver','[子服名]','打开群组服跨服面板或直连指定子服','传送','use'],
+  ['/ikmoney','[玩家|gui]','查询钱包余额或打开经济中心界面','经济','use'],
+  ['/ikpay','<玩家> <金额>','向其他玩家转账金币','经济','use'],
+  ['/ikbaltop','','查看全服财富排行榜','经济','use'],
+  ['/ikeco','<give|take|set> <玩家> <金额>','管理员给予、扣除或设定玩家钱包金币','经济','admin'],
+  ['/ikbank','[deposit|withdraw|transfer|upgrade|log|top]','个人银行：存取、直转、升级储户、查流水与存款榜','经济','use'],
+  ['/ikshop','[sellall|add <分类> <买> <卖>|reload]','系统商店、一键出售；管理员上架或重载','经济','use'],
+  ['/ikpshop','[sell <价格>|search|mine|claim]','玩家全球集市：上架、搜索、管理与领离线收益','经济','use'],
+  ['/ikguild','[create|invite|upgrade|deposit|home|chat|info|top...]','公会创建、金库、升级、驻地、频道与公会榜','经济','use'],
+  ['/iktitle','[id|off|list|grant|create]','五端同步炫彩称号佩戴；管理员创建与授予','社交','use'],
+  ['/ikkit','[礼包名|list|create|delete|reset]','领取福利礼包；管理员背包一键录包建礼包','社交','use'],
+  ['/iksign','[gui]','每日签到领奖与 7 天连签里程碑面板','社交','use'],
+  ['/ikonline','[claim|gui|status]','查看今日在线时长并领取阶梯奖励','社交','use'],
+  ['/ikredpacket','[send <金额> <份数> [祝福]|grab <号>]','发送全服拼手气红包或抢红包','社交','use'],
+  ['/ikcdkey','<码|create <码> <币> <次>|delete|list>','兑换福利卡密或管理兑换码','社交','use'],
+  ['/ikfeedback','[bug|suggestion|report|other|list|admin|reply|close|tp]','提交工单；管理员回复、关闭或传送至现场','社交','use'],
+  ['/ikcraft','','打开随身工作台','实用','use'],
+  ['/ikec','','打开随身末影箱','实用','use'],
+  ['/iktrash','','打开随身垃圾桶（关闭自动销毁）','实用','use'],
+  ['/ikhat','','将主手物品戴在头上','实用','use'],
+  ['/iksit','','原地坐下（同时支持右键楼梯坐下）','实用','use'],
+  ['/ikrename','[新名称]','无参打开背包自选 + 8 款渐变改名器；带参直接改主手','实用','use'],
+  ['/iklore','<add|remove|clear> [文本]','添加、删除或清空手持物品 Lore 描述（最多 8 行）','实用','use'],
+  ['/ikfcam','','切换自由灵魂视角观察地形，再次输入安全归位','实用','use'],
+  ['/iksuicide','','一键自杀脱困','实用','use'],
+  ['/ikmute','<玩家|all|unmute|list|addword|delword|words>','个人/全服禁言、解禁与动态违禁词库管理','治理','admin'],
+  ['/ikweihu','<on|off|kick|add|remove|list|reason|status>','开关维护模式、清退普通玩家与白名单管理','治理','admin'],
+  ['/ikclean','<now|toggle|status>','立即清扫掉落物、启停定时清扫或查倒计时','治理','admin'],
+  ['/iknotice','<list|add|remove|send|toggle>','管理全服定时公告与立即广播','治理','admin'],
+  ['/ikcontrol','<freeze|unfreeze|blind|kick> <玩家>','冻结、解冻、致盲或踢出违规玩家','治理','admin'],
+  ['/ikstop','[自定义提示]','以自定义美化提示语安全保存并关闭服务器','治理','admin']
+];
+
+const MODULES = [
+  ['rtp','传送','三维度安全随机传送，避岩浆海洋虚空并带无敌缓降'],
+  ['tpa','传送','玩家互传请求、邀请与免打扰开关'],
+  ['home','传送','多家坐标设置、传送与删除（默认上限 5）'],
+  ['warp','传送','全服公共地标管理与可视化传送'],
+  ['hub','传送','全服主城出生点设置与一键回城'],
+  ['back-deathlog','传送','返回上次坐标与最近 7 次死亡日志回溯'],
+  ['servers-tp','传送','BungeeCord / Velocity 群组子服跨服面板'],
+  ['theme-switcher','传送','三套哑光高定材质包与原版样式热切换'],
+  ['economy','经济','独立双精度经济核心，自动注册为 Vault 提供者'],
+  ['bank','经济','5 档个人银行、30 分钟在线生息与流水账单'],
+  ['guild','经济','公会金库、驻地、频道与全员利息/领地加成'],
+  ['system-shop','经济','系统官方商店与一键出售，享银行公会折上折'],
+  ['player-market','经济','玩家全球集市：上架寄售、72 小时退回与离线收益'],
+  ['sign-in','经济','7 天循环签到 + 连签递增 + 里程碑大奖'],
+  ['online-rewards','经济','每日在线时长阶梯领奖，挂机自动暂停计时'],
+  ['portable-tools','经济','随身工作台、末影箱、垃圾桶与头戴物品'],
+  ['feedback','经济','玩家工单系统，记录坐标并支持 OP 一键传送现场'],
+  ['red-packet','经济','全服拼手气红包与自定义祝福语'],
+  ['chat-enhance','经济','聊天增强：手持物品 [i] 展示与 @玩家 提醒'],
+  ['cdkey','经济','动态金币/次数限制福利兑换码系统'],
+  ['dmotd','运维','动态轮播渐变 MOTD 与维护模式专属 MOTD'],
+  ['maintenance','运维','维护模式白名单与一键清退非白名单玩家'],
+  ['cleanmgr','运维','智能定时清扫掉落物，保护命名与珍贵物品'],
+  ['fix-exp-lag','运维','自动合并范围内经验球，大幅缓解刷怪塔卡顿'],
+  ['fcam','运维','旁观者自由灵魂视角，退出安全归位'],
+  ['pvp','运维','个人 PVP 保护开关，防投射物与爆炸误伤'],
+  ['keep-inventory','运维','全服死亡不掉落开关，关闭自动衔接墓碑'],
+  ['notice','运维','定时全服滚动公告与实时增删改'],
+  ['bstopmsg','运维','自定义优雅关服踢出提示语'],
+  ['suicide','运维','一键自杀脱困指令'],
+  ['admin-control','运维','管理员单点风控：冻结、解冻、致盲与踢出'],
+  ['webui','监控','内置 HTTP 控制台（8099）与 /packs/ 材质包托管'],
+  ['sidebar-tab','监控','侧边栏计分板（/ikboard 开关）与 Tab 美化'],
+  ['bstats','监控','bStats 匿名统计（默认关闭，按需开启）'],
+  ['auto-update','监控','远程版本检测与 OP 一键热下载更新'],
+  ['mute-filter','治理','个人/全服禁言、2 秒防刷屏与动态敏感词过滤'],
+  ['kits','治理','福利礼包预览、冷却控制与 OP 背包一键录包'],
+  ['block-lock','治理','箱子/门方块私有锁，防爆炸破坏与漏斗偷吸'],
+  ['afk','治理','超时 300 秒自动挂机免伤并暂停在线领奖'],
+  ['titles','治理','五端同步炫彩称号（聊天/头顶/Tab/侧边栏/PAPI）'],
+  ['grave','治理','死亡墓碑封存装备 30 分钟，防岩浆与清扫销毁'],
+  ['sit-rename','治理','随处坐下（含楼梯）+ 双模式 8 款渐变改名 + Lore'],
+  ['land','治理','16×16 区块领地、8 项权限开关与 1.21+ 全套防熊']
+];
+
+const PAPI = [
+  ['%ikessentials_balance%','格式化后的随身钱包余额'],
+  ['%ikessentials_balance_raw%','纯数字随身钱包余额'],
+  ['%ikessentials_bank%','格式化后的个人银行余额'],
+  ['%ikessentials_bank_raw%','纯数字个人银行余额'],
+  ['%ikessentials_bank_tier%','当前个人银行储户等级'],
+  ['%ikessentials_guild%','所属公会名称'],
+  ['%ikessentials_guild_tag%','所属公会聊天标签'],
+  ['%ikessentials_streak%','当前连续签到天数'],
+  ['%ikessentials_online_today%','今日累计在线时长'],
+  ['%ikessentials_online_total%','历史总累计在线时长'],
+  ['%ikessentials_pvp%','当前个人 PVP 开关状态'],
+  ['%ikessentials_theme%','当前使用的 UI 主题名称'],
+  ['%ikessentials_title%','当前佩戴的炫彩称号文本'],
+  ['%ikessentials_afk%','当前挂机状态'],
+  ['%ikessentials_land_owner%','脚下区块领地归属者'],
+  ['%ikessentials_land_count%','玩家已圈占领地区块数']
+];
+
+const GRADIENTS = [
+  ['鎏金烈焰','linear-gradient(90deg,#f59e0b,#ea580c)','<gradient:#FFD700:#FF6A00>TEXT</gradient>'],
+  ['星河紫蓝','linear-gradient(90deg,#a855f7,#0ea5e9)','<gradient:#A855F7:#38BDF8>TEXT</gradient>'],
+  ['翠玉青岚','linear-gradient(90deg,#10b981,#14b8a6)','<gradient:#34D399:#2DD4BF>TEXT</gradient>'],
+  ['樱花粉梦','linear-gradient(90deg,#ec4899,#f472b6)','<gradient:#F472B6:#FBCFE8>TEXT</gradient>'],
+  ['暗夜绯红','linear-gradient(90deg,#ef4444,#991b1b)','<gradient:#EF4444:#991B1B>TEXT</gradient>'],
+  ['极光冰蓝','linear-gradient(90deg,#06b6d4,#6366f1)','<gradient:#38E0F5:#6366F1>TEXT</gradient>'],
+  ['流光彩虹','linear-gradient(90deg,#ef4444,#f59e0b,#10b981,#3b82f6,#a855f7)','<rainbow>TEXT</rainbow>'],
+  ['尊贵纯金','linear-gradient(90deg,#eab308,#ca8a04)','<gradient:#FDE047:#CA8A04>TEXT</gradient>']
+];
+
+let cmdCat = 'all';
+let modStage = 'all';
+let toastTimer = null;
+
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('已复制：' + text.slice(0, 32))).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;opacity:0;';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast('已复制到剪贴板'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function renderCommands() {
+  const q = document.getElementById('cmdSearch').value.trim().toLowerCase();
+  const list = COMMANDS.filter(([c, u, d, cat]) => {
+    const okCat = cmdCat === 'all' || cat === cmdCat;
+    const okQ = !q || c.toLowerCase().includes(q) || u.toLowerCase().includes(q) || d.toLowerCase().includes(q);
+    return okCat && okQ;
+  });
+  document.getElementById('cmdBody').innerHTML = list.length ? list.map(([c, u, d, cat, p]) => `
+    <tr>
+      <td><span class="cmd-pill" data-copy="${c}">${c}</span></td>
+      <td>${u ? `<code class="inline">${esc(u)}</code>` : '<span style="color:var(--text-3)">无参数</span>'}</td>
+      <td>${d}</td>
+      <td><span class="perm-tag ${p === 'admin' ? 'perm-admin' : 'perm-use'}">${p === 'admin' ? 'admin' : 'use'}</span></td>
+    </tr>
+  `).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--text-3);padding:24px;">未找到匹配的指令</td></tr>';
+}
+
+function renderModules() {
+  const q = document.getElementById('modSearch').value.trim().toLowerCase();
+  const list = MODULES.filter(([k, s, d]) => {
+    const okS = modStage === 'all' || s === modStage;
+    const okQ = !q || k.toLowerCase().includes(q) || d.toLowerCase().includes(q);
+    return okS && okQ;
+  });
+  document.getElementById('modGrid').innerHTML = list.length ? list.map(([k, s, d]) => `
+    <div class="mod-item">
+      <div class="mod-head"><code class="inline">${k}</code><span class="mod-cat">${s}</span></div>
+      <p>${d}</p>
+    </div>
+  `).join('') : '<div style="color:var(--text-3);padding:16px;">未找到匹配的模块</div>';
+}
+
+function renderPapi() {
+  document.getElementById('papiBody').innerHTML = PAPI.map(([v, d]) => `
+    <tr>
+      <td><span class="cmd-pill" data-copy="${v}">${v}</span></td>
+      <td>${d}</td>
+    </tr>
+  `).join('');
+}
+
+function renderGradients() {
+  const raw = (document.getElementById('renameInput').value || '轩辕神剑').trim();
+  const safe = esc(raw);
+  document.getElementById('gradGrid').innerHTML = GRADIENTS.map(([name, css, tpl]) => {
+    const cmd = '/ikrename ' + tpl.replace('TEXT', raw);
+    return `
+      <div class="grad-card" data-copy="${esc(cmd)}" title="点击复制改名指令">
+        <span class="grad-sample" style="background:${css};-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${safe}</span>
+        <span class="grad-name">${name} · 点击复制</span>
+      </div>
+    `;
+  }).join('');
+}
+
+// Theme switch
+document.querySelectorAll('[data-theme-set]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = btn.getAttribute('data-theme-set');
+    document.documentElement.setAttribute('data-theme', t);
+    document.querySelectorAll('[data-theme-set]').forEach(b => b.classList.toggle('active', b === btn));
+    try { localStorage.setItem('ik_docs_v2_theme', t); } catch (e) {}
+  });
+});
+
+// Mobile Drawer
+const sidebar = document.getElementById('sidebar');
+document.getElementById('mobileBtn').addEventListener('click', () => sidebar.classList.toggle('open'));
+sidebar.querySelectorAll('.side-link').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+
+// Scroll Spy + Progress Bar
+const sections = Array.from(document.querySelectorAll('.hero[id], section[id]'));
+const navLinks = Array.from(document.querySelectorAll('.side-link'));
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+}, { passive: true });
+
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = '#' + entry.target.id;
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+      }
+    });
+  }, { rootMargin: '-20% 0px -65% 0px' });
+  sections.forEach(s => io.observe(s));
+}
+
+// Tabs & Filters
+document.getElementById('cmdTabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]');
+  if (!b) return;
+  cmdCat = b.getAttribute('data-cat');
+  document.querySelectorAll('#cmdTabs .tab-btn').forEach(x => x.classList.toggle('active', x === b));
+  renderCommands();
+});
+document.getElementById('cmdSearch').addEventListener('input', renderCommands);
+
+document.getElementById('modTabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-stage]');
+  if (!b) return;
+  modStage = b.getAttribute('data-stage');
+  document.querySelectorAll('#modTabs .tab-btn').forEach(x => x.classList.toggle('active', x === b));
+  renderModules();
+});
+document.getElementById('modSearch').addEventListener('input', renderModules);
+
+document.getElementById('featTabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-panel]');
+  if (!b) return;
+  const pid = b.getAttribute('data-panel');
+  document.querySelectorAll('#featTabs .tab-btn').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === pid));
+});
+
+document.getElementById('renameInput').addEventListener('input', renderGradients);
+
+// Smooth FAQ
+document.getElementById('faqList').addEventListener('click', e => {
+  const q = e.target.closest('.faq-q');
+  if (!q) return;
+  q.parentElement.classList.toggle('open');
+});
+
+// Delegated Copy
+document.body.addEventListener('click', e => {
+  const c = e.target.closest('[data-copy]');
+  if (c) { copyText(c.getAttribute('data-copy')); return; }
+  const elBtn = e.target.closest('[data-copy-el]');
+  if (elBtn) {
+    const pre = document.getElementById(elBtn.getAttribute('data-copy-el'));
+    if (pre) copyText(pre.textContent);
+  }
+});
+
+// Ctrl+K Global Search Modal
+const modal = document.getElementById('searchModal');
+const modalInput = document.getElementById('modalInput');
+const modalResults = document.getElementById('modalResults');
+const ALL_INDEX = [
+  ...COMMANDS.map(([c, u, d]) => ({ key: c, desc: d, copy: c })),
+  ...MODULES.map(([k, s, d]) => ({ key: 'modules.' + k, desc: d, copy: k })),
+  ...PAPI.map(([v, d]) => ({ key: v, desc: d, copy: v }))
+];
+
+function openModal() {
+  modal.classList.add('open');
+  modalInput.value = '';
+  renderModal('');
+  setTimeout(() => modalInput.focus(), 30);
+}
+function closeModal() { modal.classList.remove('open'); }
+function renderModal(q) {
+  const s = q.trim().toLowerCase();
+  const hits = ALL_INDEX.filter(i => !s || i.key.toLowerCase().includes(s) || i.desc.toLowerCase().includes(s)).slice(0, 12);
+  modalResults.innerHTML = hits.length ? hits.map(i => `
+    <div class="modal-row" data-modal-copy="${esc(i.copy)}">
+      <strong>${esc(i.key)}</strong>
+      <span>${esc(i.desc)}</span>
+    </div>
+  `).join('') : '<div style="padding:20px;text-align:center;color:var(--text-3);font-size:13px;">没有找到匹配项</div>';
+}
+
+document.getElementById('openSearch').addEventListener('click', openModal);
+modal.addEventListener('click', e => {
+  if (e.target === modal) closeModal();
+  const row = e.target.closest('[data-modal-copy]');
+  if (row) { copyText(row.getAttribute('data-modal-copy')); closeModal(); }
+});
+modalInput.addEventListener('input', e => renderModal(e.target.value));
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openModal(); }
+  if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+});
+
+// Init
+try {
+  const saved = localStorage.getItem('ik_docs_v2_theme');
+  if (saved && ['minimal','guyun','obsidian'].includes(saved)) {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.querySelectorAll('[data-theme-set]').forEach(b => b.classList.toggle('active', b.getAttribute('data-theme-set') === saved));
+  }
+} catch (e) {}
+renderCommands();
+renderModules();
+renderPapi();
+renderGradients();
+</script>
+</body>
+</html>
