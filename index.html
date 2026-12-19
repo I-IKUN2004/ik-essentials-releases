@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>IKEssentials v1.1.0 — 官方文档</title>
+<title>IKEssentials v1.2.0 — 官方文档</title>
 <style>
   :root, [data-theme="minimal"] {
     --bg: #ffffff;
@@ -839,7 +839,7 @@
     <a class="logo" href="#overview">
       <span class="logo-mark">IK</span>
       <span>IKEssentials</span>
-      <span class="ver-tag">v1.1.0</span>
+      <span class="ver-tag">v1.2.0</span>
     </a>
   </div>
   <div class="header-right">
@@ -864,13 +864,13 @@
     <a class="side-link" href="#ui"><span>双模式 UI 与主题</span></a>
 
     <div class="side-label">核心手册</div>
-    <a class="side-link" href="#commands"><span>指令速查</span><span class="side-num">55</span></a>
-    <a class="side-link" href="#modules"><span>功能模块</span><span class="side-num">43</span></a>
+    <a class="side-link" href="#commands"><span>指令速查</span><span class="side-num">57</span></a>
+    <a class="side-link" href="#modules"><span>功能模块</span><span class="side-num">45</span></a>
     <a class="side-link" href="#features"><span>重点系统教程</span></a>
 
     <div class="side-label">进阶与运维</div>
     <a class="side-link" href="#webui"><span>WebUI 与推送</span></a>
-    <a class="side-link" href="#perms"><span>权限与 PAPI</span><span class="side-num">5 / 16</span></a>
+    <a class="side-link" href="#perms"><span>权限与 PAPI</span><span class="side-num">5 / 18</span></a>
     <a class="side-link" href="#faq"><span>迁移、更新与 FAQ</span></a>
   </nav>
 
@@ -878,12 +878,12 @@
     <div class="hero" id="overview">
       <div class="eyebrow">✦ 作者 I IKUN2004 · 六核心原生兼容</div>
       <h1>一站式 Minecraft Java <span>基础核心插件</span></h1>
-      <p class="hero-lead">单一轻量 JAR 替代十余个零散基础插件。原生支持 Paper 1.21.6+ Dialog 表单与 27 格主题箱子双模式交互、3 套哑光高定材质包、43 个可热开关模块与内置 WebUI 控制台。</p>
+      <p class="hero-lead">单一轻量 JAR 替代十余个零散基础插件。原生支持 Paper 1.21.6+ Dialog 表单与 27 格主题箱子双模式交互、3 套哑光高定材质包、45 个可热开关模块、离线奖励邮箱、防刷物跨服同步与内置 WebUI 控制台。</p>
       <div class="hero-metrics">
-        <div class="metric"><strong>43</strong><span>可热开关模块</span></div>
-        <div class="metric"><strong>55</strong><span>统一 ik* 指令</span></div>
+        <div class="metric"><strong>45</strong><span>可热开关模块</span></div>
+        <div class="metric"><strong>57</strong><span>统一 ik* 指令</span></div>
         <div class="metric"><strong>3 套</strong><span>74 图标哑光主题</span></div>
-        <div class="metric"><strong>16 / 5</strong><span>PAPI 变量 / 权限</span></div>
+        <div class="metric"><strong>18 / 5</strong><span>PAPI 变量 / 权限</span></div>
       </div>
       <div class="core-strip">
         <span class="pill-meta">MC 1.20.4 – 1.21.11 / 26.x</span>
@@ -901,7 +901,7 @@
         <div class="step-card">
           <div class="step-num">1</div>
           <h3>放入核心插件</h3>
-          <p>确认服务端为 Java 21+，将 <code class="inline">IKEssentials-1.1.0.jar</code> 放入 <code class="inline">plugins/</code> 目录并启动生成配置文件。</p>
+          <p>确认服务端为 Java 21+，将 <code class="inline">IKEssentials-1.2.0.jar</code> 放入 <code class="inline">plugins/</code> 目录并启动生成配置文件。</p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
@@ -948,14 +948,14 @@ timeout-ms: 6000</pre>
       </div>
     </section>
 
-    <!-- 55 Commands -->
+    <!-- 57 Commands -->
     <section id="commands">
-      <h2 class="sec-title">全量 55 条指令速查</h2>
+      <h2 class="sec-title">全量 57 条指令速查</h2>
       <p class="sec-sub">全部统一 <code class="inline">ik</code> 前缀零冲突；点击左侧指令胶囊即可一键复制。</p>
       <div class="controls">
-        <input class="input-box" id="cmdSearch" type="text" placeholder="筛选指令或关键词（如 /ikland、改名、红包、禁言）..." />
+        <input class="input-box" id="cmdSearch" type="text" placeholder="筛选指令或关键词（如 /ikmail、/iksync、/ikland、改名、禁言）..." />
         <div class="tabs" id="cmdTabs">
-          <button class="tab-btn active" data-cat="all" type="button">全部 (55)</button>
+          <button class="tab-btn active" data-cat="all" type="button">全部 (57)</button>
           <button class="tab-btn" data-cat="核心" type="button">核心</button>
           <button class="tab-btn" data-cat="保护" type="button">保护</button>
           <button class="tab-btn" data-cat="传送" type="button">传送</button>
@@ -977,17 +977,17 @@ timeout-ms: 6000</pre>
       </div>
     </section>
 
-    <!-- 43 Modules -->
+    <!-- 45 Modules -->
     <section id="modules">
-      <h2 class="sec-title">43 大核心模块（支持热开关）</h2>
+      <h2 class="sec-title">45 大核心模块（支持热开关）</h2>
       <p class="sec-sub">在 <code class="inline">config.yml</code>、<code class="inline">/ikmenu modules</code> 或 WebUI 后台随时启停，无需重启。</p>
       <div class="controls">
         <input class="input-box" id="modSearch" type="text" placeholder="搜索模块键名或说明..." />
         <div class="tabs" id="modTabs">
-          <button class="tab-btn active" data-stage="all" type="button">全部 (43)</button>
+          <button class="tab-btn active" data-stage="all" type="button">全部 (45)</button>
           <button class="tab-btn" data-stage="传送" type="button">传送 (8)</button>
-          <button class="tab-btn" data-stage="经济" type="button">经济 (12)</button>
-          <button class="tab-btn" data-stage="运维" type="button">运维 (11)</button>
+          <button class="tab-btn" data-stage="经济" type="button">经济 (13)</button>
+          <button class="tab-btn" data-stage="运维" type="button">运维 (12)</button>
           <button class="tab-btn" data-stage="监控" type="button">监控 (4)</button>
           <button class="tab-btn" data-stage="治理" type="button">治理 (8)</button>
         </div>
@@ -998,12 +998,13 @@ timeout-ms: 6000</pre>
     <!-- Feature Deep Dive -->
     <section id="features">
       <h2 class="sec-title">重点特色系统</h2>
-      <p class="sec-sub">精选 4 个最核心的玩法与防熊系统，点击标签快速切换。</p>
+      <p class="sec-sub">精选 5 个最核心的玩法、防熊与跨服系统，点击标签快速切换。</p>
       <div class="tabs" id="featTabs" style="margin-bottom:14px;">
         <button class="tab-btn active" data-panel="p-land" type="button">区块领地与防熊</button>
         <button class="tab-btn" data-panel="p-rename" type="button">背包炫彩改名</button>
         <button class="tab-btn" data-panel="p-eco" type="button">经济·银行·公会</button>
         <button class="tab-btn" data-panel="p-gov" type="button">称号·禁言·墓碑·锁</button>
+        <button class="tab-btn" data-panel="p-sync" type="button">离线邮箱·跨服同步</button>
       </div>
 
       <div class="panel active" id="p-land">
@@ -1038,6 +1039,33 @@ timeout-ms: 6000</pre>
       <div class="panel" id="p-gov">
         <h3>五端称号、禁言过滤、容器锁、死亡墓碑与智能挂机</h3>
         <p><strong>五端称号（/iktitle）</strong>同步公屏、头顶、Tab、侧边栏与 PAPI；<strong>禁言过滤（/ikmute）</strong>带 2 秒防刷屏与动态敏感词打码/拦截；<strong>方块锁（/iklock）</strong>防炸防漏斗；<strong>死亡墓碑（/ikgrave）</strong>关闭死亡不掉落时自动封存装备 30 分钟；<strong>智能挂机（/ikafk）</strong>超时 300 秒自动免伤并暂停在线领奖计时。</p>
+      </div>
+
+      <div class="panel" id="p-sync">
+        <h3>离线奖励邮箱（/ikmail）与防刷物跨服同步（/iksync）</h3>
+        <p>内置 <strong>SQLite（免 MySQL 零配置 WAL 模式）</strong> 与 <strong>现有 MySQL</strong> 双后端数据库。<strong>/ikmail</strong> 支持给离线/在线玩家发放物品、金币或控制台指令，提供 18 格 GUI 附件打包（<code class="inline">/ikmail sendgui</code>）与全服补偿（<code class="inline">/ikmail sendall</code>），玩家上线即弹出可点击未读横幅，领取带原子锁与断线回滚，杜绝吞单与刷奖。<strong>/iksync</strong> 采用 CAS 分布式锁 + 5 秒租约续期 + 15 秒崩溃自愈 + 乐观锁版本号 + <strong>22 项事件冻结</strong>，安全同步背包、末影箱、经验、血量、药水与可选 IK 生态（钱包/银行/称号）。</p>
+        <div class="code-block" style="margin-top:12px;">
+          <div class="code-top">
+            <span>config.yml — 数据库与跨服同步核心配置</span>
+            <button class="btn-copy" data-copy-el="codeSync" type="button">复制</button>
+          </div>
+          <pre id="codeSync">database:
+  type: "SQLITE" # 单服免MySQL用 SQLITE；群组跨服改为 MYSQL
+  table-prefix: "ik_"
+  mysql:
+    host: "127.0.0.1"
+    port: 3306
+    database: "ikessentials"
+    username: "root"
+    password: "your_password"
+
+cross-server-sync:
+  server-id: "survival-1"
+  ik-ecosystem:
+    sync-economy: true
+    sync-bank: true
+    sync-title: true</pre>
+        </div>
       </div>
     </section>
 
@@ -1078,7 +1106,7 @@ webhook:
 
     <!-- Permissions & PAPI -->
     <section id="perms">
-      <h2 class="sec-title">权限节点（5）与 PlaceholderAPI（16）</h2>
+      <h2 class="sec-title">权限节点（5）与 PlaceholderAPI（18）</h2>
       <p class="sec-sub">极简 5 节点开箱即用；点击任意 PAPI 变量即可一键复制。</p>
       <div class="table-card" style="margin-bottom:16px;">
         <div class="table-scroll">
@@ -1114,7 +1142,7 @@ webhook:
             <span>执行 /ikupdate download 并重启后，JAR 文件名还是 1.0.0 正常吗？</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="faq-body"><div class="faq-inner"><p>完全正常。Spigot / Paper 的 <code class="inline">plugins/update/</code> 热替换机制会保留旧文件名，只要控制台启动横幅显示 <code class="inline">IKEssentials (IK基础核心) v1.1.0</code> 即已成功升级；如需美观，关服后手动重命名 JAR 即可。</p></div></div>
+          <div class="faq-body"><div class="faq-inner"><p>完全正常。Spigot / Paper 的 <code class="inline">plugins/update/</code> 热替换机制会保留旧文件名，只要控制台启动横幅显示 <code class="inline">IKEssentials (IK基础核心) v1.2.0</code> 即已成功升级；如需美观，关服后手动重命名 JAR 即可。</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button">
@@ -1137,11 +1165,18 @@ webhook:
           </button>
           <div class="faq-body"><div class="faq-inner"><p>这是防挂机刷奖设计：超过 300 秒无操作进入 AFK 状态后会自动暂停在线奖励计秒，移动或聊天退出挂机后立即恢复。</p></div></div>
         </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>没有现成的 MySQL 数据库，可以用离线邮箱和跨服同步吗？</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-body"><div class="faq-inner"><p>单服使用离线邮箱 <code class="inline">/ikmail</code> 完全不需要 MySQL，默认自动启用内置 SQLite（<code class="inline">sync_data.db</code>）零配置运行；如有多台子服需要跨服背包同步 <code class="inline">/iksync</code>，将 <code class="inline">database.type</code> 改为 <code class="inline">MYSQL</code> 并填写同一数据库地址，同时确保各子服 <code class="inline">server-id</code> 唯一即可。</p></div></div>
+        </div>
       </div>
     </section>
 
     <footer>
-      <span>IKEssentials（IK基础核心）v1.1.0 · Author: I IKUN2004</span>
+      <span>IKEssentials（IK基础核心）v1.2.0 · Author: I IKUN2004</span>
       <span>按 Ctrl + K 可随时全局搜索指令与模块</span>
     </footer>
   </main>
@@ -1203,6 +1238,7 @@ const COMMANDS = [
   ['/ikredpacket','[send <金额> <份数> [祝福]|grab <号>]','发送全服拼手气红包或抢红包','社交','use'],
   ['/ikcdkey','<码|create <码> <币> <次>|delete|list>','兑换福利卡密或管理兑换码','社交','use'],
   ['/ikfeedback','[bug|suggestion|report|other|list|admin|reply|close|tp]','提交工单；管理员回复、关闭或传送至现场','社交','use'],
+  ['/ikmail','[claimall|send|sendgui|sendall|sendcmd|list|purge]','离线奖励邮箱：一键领奖、18 格 GUI 附件发奖、全服补偿与指令发奖','社交','use'],
   ['/ikcraft','','打开随身工作台','实用','use'],
   ['/ikec','','打开随身末影箱','实用','use'],
   ['/iktrash','','打开随身垃圾桶（关闭自动销毁）','实用','use'],
@@ -1217,7 +1253,8 @@ const COMMANDS = [
   ['/ikclean','<now|toggle|status>','立即清扫掉落物、启停定时清扫或查倒计时','治理','admin'],
   ['/iknotice','<list|add|remove|send|toggle>','管理全服定时公告与立即广播','治理','admin'],
   ['/ikcontrol','<freeze|unfreeze|blind|kick> <玩家>','冻结、解冻、致盲或踢出违规玩家','治理','admin'],
-  ['/ikstop','[自定义提示]','以自定义美化提示语安全保存并关闭服务器','治理','admin']
+  ['/ikstop','[自定义提示]','以自定义美化提示语安全保存并关闭服务器','治理','admin'],
+  ['/iksync','<status|save|unlock|reload>','跨服背包与 IK 生态同步状态查询、手动保存、强制解锁与重载','治理','admin']
 ];
 
 const MODULES = [
@@ -1241,6 +1278,7 @@ const MODULES = [
   ['red-packet','经济','全服拼手气红包与自定义祝福语'],
   ['chat-enhance','经济','聊天增强：手持物品 [i] 展示与 @玩家 提醒'],
   ['cdkey','经济','动态金币/次数限制福利兑换码系统'],
+  ['mail-reward','经济','离线奖励与全服补偿邮箱，支持 GUI 附件、指令发奖与断线回滚'],
   ['dmotd','运维','动态轮播渐变 MOTD 与维护模式专属 MOTD'],
   ['maintenance','运维','维护模式白名单与一键清退非白名单玩家'],
   ['cleanmgr','运维','智能定时清扫掉落物，保护命名与珍贵物品'],
@@ -1252,6 +1290,7 @@ const MODULES = [
   ['bstopmsg','运维','自定义优雅关服踢出提示语'],
   ['suicide','运维','一键自杀脱困指令'],
   ['admin-control','运维','管理员单点风控：冻结、解冻、致盲与踢出'],
+  ['cross-server-sync','运维','防刷物跨服背包同步：CAS 锁、22 事件冻结与可选 IK 生态联动'],
   ['webui','监控','内置 HTTP 控制台（8099）与 /packs/ 材质包托管'],
   ['sidebar-tab','监控','侧边栏计分板（/ikboard 开关）与 Tab 美化'],
   ['bstats','监控','bStats 匿名统计（默认关闭，按需开启）'],
@@ -1267,22 +1306,24 @@ const MODULES = [
 ];
 
 const PAPI = [
-  ['%ikessentials_balance%','格式化后的随身钱包余额'],
-  ['%ikessentials_balance_raw%','纯数字随身钱包余额'],
-  ['%ikessentials_bank%','格式化后的个人银行余额'],
-  ['%ikessentials_bank_raw%','纯数字个人银行余额'],
-  ['%ikessentials_bank_tier%','当前个人银行储户等级'],
-  ['%ikessentials_guild%','所属公会名称'],
-  ['%ikessentials_guild_tag%','所属公会聊天标签'],
-  ['%ikessentials_streak%','当前连续签到天数'],
-  ['%ikessentials_online_today%','今日累计在线时长'],
-  ['%ikessentials_online_total%','历史总累计在线时长'],
-  ['%ikessentials_pvp%','当前个人 PVP 开关状态'],
-  ['%ikessentials_theme%','当前使用的 UI 主题名称'],
-  ['%ikessentials_title%','当前佩戴的炫彩称号文本'],
-  ['%ikessentials_afk%','当前挂机状态'],
-  ['%ikessentials_land_owner%','脚下区块领地归属者'],
-  ['%ikessentials_land_count%','玩家已圈占领地区块数']
+  ['%ik_balance%','格式化后的随身钱包余额'],
+  ['%ik_balance_raw%','纯数字随身钱包余额'],
+  ['%ik_bank%','格式化后的个人银行余额'],
+  ['%ik_bank_raw%','纯数字个人银行余额'],
+  ['%ik_bank_tier%','当前个人银行储户等级'],
+  ['%ik_guild%','所属公会名称'],
+  ['%ik_guild_tag%','所属公会聊天标签'],
+  ['%ik_streak%','当前连续签到天数'],
+  ['%ik_online_today%','今日累计在线时长'],
+  ['%ik_online_total%','历史总累计在线时长'],
+  ['%ik_pvp%','当前个人 PVP 开关状态'],
+  ['%ik_theme%','当前使用的 UI 主题名称'],
+  ['%ik_title%','当前佩戴的炫彩称号文本'],
+  ['%ik_afk%','当前挂机状态'],
+  ['%ik_land_owner%','脚下区块领地归属者'],
+  ['%ik_land_count%','玩家已圈占领地区块数'],
+  ['%ik_mail_unread%','当前未读离线邮件与待领奖励数量'],
+  ['%ik_sync_status%','跨服背包同步实时状态（LOCAL / READY / LOADING / SAVING）']
 ];
 
 const GRADIENTS = [
