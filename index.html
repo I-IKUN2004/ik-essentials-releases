@@ -1049,8 +1049,11 @@ timeout-ms: 6000</pre>
             <span>config.yml — 数据库与跨服同步核心配置</span>
             <button class="btn-copy" data-copy-el="codeSync" type="button">复制</button>
           </div>
-          <pre id="codeSync">database:
-  type: "SQLITE" # 单服免MySQL用 SQLITE；群组跨服改为 MYSQL
+          <pre id="codeSync">modules:
+  cross-server-sync: true
+
+database:
+  type: "MYSQL" # 单服免MySQL用 SQLITE；群组跨服改为 MYSQL
   table-prefix: "ik_"
   mysql:
     host: "127.0.0.1"
@@ -1061,11 +1064,29 @@ timeout-ms: 6000</pre>
 
 cross-server-sync:
   server-id: "survival-1"
+  sync:
+    inventory: true
+    enderchest: true
   ik-ecosystem:
     sync-economy: true
     sync-bank: true
-    sync-title: true</pre>
-        </div>
+    sync-title: true
+
+hub:
+  cross-server-target: "lobby"
+  is-hub-server: false
+  teleport-to-hub-on-join: false</pre>
+      </div>
+      <div style="margin-top:16px;padding:14px 18px;border-radius:10px;border:1px solid #f59e0b;background:rgba(245,158,11,0.12);">
+        <div style="font-weight:700;color:#fbbf24;margin-bottom:8px;">⚠️ 群组服跨服同步必读注意事项（避坑清单）</div>
+        <ol style="margin:0;padding-left:20px;line-height:1.8;font-size:14px;">
+          <li>两台子服都必须执行 <code class="inline">/iksync on</code> 开启总开关，可用 <code class="inline">/iksync inv on|off</code> 单独开关背包；</li>
+          <li>装有 AuthMe 必须在 <code class="inline">AuthMe/config.yml</code> 将 <code class="inline">protectInventoryBeforeLogin</code> 设为 <code class="inline">false</code> 防登录后覆盖背包；</li>
+          <li>所有子服统一使用同一个 MySQL 库与 <code class="inline">table-prefix</code> 且 <code class="inline">server-id</code> 唯一；</li>
+          <li>Velocity/BungeeCord 统一 UUID 转发模式；</li>
+          <li>用 <code class="inline">/iksync debug 玩家名</code> 一键排查。</li>
+        </ol>
+      </div>
       </div>
     </section>
 
@@ -1172,6 +1193,13 @@ webhook:
           </button>
           <div class="faq-body"><div class="faq-inner"><p>单服使用离线邮箱 <code class="inline">/ikmail</code> 完全不需要 MySQL，默认自动启用内置 SQLite（<code class="inline">sync_data.db</code>）零配置运行；如有多台子服需要跨服背包同步 <code class="inline">/iksync</code>，将 <code class="inline">database.type</code> 改为 <code class="inline">MYSQL</code> 并填写同一数据库地址，同时确保各子服 <code class="inline">server-id</code> 唯一即可。</p></div></div>
         </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>数据库连上没有报错，为什么切服后背包没有同步过来？</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-body"><div class="faq-inner"><p>请按顺序排查以下几点：① 使用 <code class="inline">/iksync debug</code> 一键排查同步状态与报错信息；② 确认两台子服都已执行 <code class="inline">/iksync on</code> 开启跨服同步总开关（且背包子开关未被关闭）；③ 如果安装了 AuthMe，必须在 <code class="inline">AuthMe/config.yml</code> 中将 <code class="inline">protectInventoryBeforeLogin</code> 设为 <code class="inline">false</code>，防止登录后覆盖背包；④ 确认所有子服的数据库配置一致（同一个 MySQL 库和 <code class="inline">table-prefix</code>，且 <code class="inline">server-id</code> 唯一）；⑤ 确认 Velocity/BungeeCord 转发模式配置正确，确保玩家跨服后的 UUID 一致。</p></div></div>
+        </div>
       </div>
     </section>
 
@@ -1218,7 +1246,7 @@ const COMMANDS = [
   ['/ikwarp','[名称]','打开公共地标列表或传送至地标','传送','use'],
   ['/iksetwarp','<名称>','在当前位置创建全服公共地标','传送','admin'],
   ['/ikdelwarp','<名称>','删除指定公共地标','传送','admin'],
-  ['/ikhub','','一键返回全服主城大厅出生点','传送','use'],
+  ['/ikhub','','一键返回主城大厅（群组服支持子服先保存背包再跨服回主城）','传送','use'],
   ['/iksethub','','将当前位置设为全服主城出生点','传送','admin'],
   ['/ikback','','返回上一次传送或死亡前的坐标','传送','use'],
   ['/ikdeathlog','','查看最近 7 次死亡坐标日志并点击回传','传送','use'],
@@ -1254,7 +1282,7 @@ const COMMANDS = [
   ['/iknotice','<list|add|remove|send|toggle>','管理全服定时公告与立即广播','治理','admin'],
   ['/ikcontrol','<freeze|unfreeze|blind|kick> <玩家>','冻结、解冻、致盲或踢出违规玩家','治理','admin'],
   ['/ikstop','[自定义提示]','以自定义美化提示语安全保存并关闭服务器','治理','admin'],
-  ['/iksync','<status|save|unlock|reload>','跨服背包与 IK 生态同步状态查询、手动保存、强制解锁与重载','治理','admin']
+  ['/iksync','<on|off|toggle|inv [on|off]|status|debug [玩家]|save|unlock|reload>','跨服同步总开关、背包子开关、一键诊断、状态查询、手动保存与强制解锁','治理','admin']
 ];
 
 const MODULES = [
