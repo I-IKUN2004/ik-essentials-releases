@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>IKEssentials v1.2.0 — 官方文档</title>
+<title>IKEssentials v1.3.0 — 官方文档</title>
 <style>
   :root, [data-theme="minimal"] {
     --bg: #ffffff;
@@ -824,6 +824,44 @@
     .steps, .mod-grid, .grid-2 { grid-template-columns: 1fr; }
     .mini-grid, .grad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+
+  /* v1.3.0 Showcase Cards & Lightbox */
+  .showcase-wrap { margin: 20px 0 24px; display: grid; gap: 18px; }
+  .showcase-wrap.two-col { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .showcase-fig {
+    margin: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .showcase-fig:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14); }
+  .showcase-fig img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+  .showcase-fig figcaption {
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--text-2);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .lightbox-backdrop {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(12, 14, 18, 0.86);
+    backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+  }
+  .lightbox-backdrop.open { display: flex; }
+  .lightbox-backdrop img {
+    max-width: 96vw; max-height: 92vh;
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  }
+
 </style>
 </head>
 <body>
@@ -839,7 +877,7 @@
     <a class="logo" href="#overview">
       <span class="logo-mark">IK</span>
       <span>IKEssentials</span>
-      <span class="ver-tag">v1.2.0</span>
+      <span class="ver-tag">v1.3.0</span>
     </a>
   </div>
   <div class="header-right">
@@ -864,13 +902,13 @@
     <a class="side-link" href="#ui"><span>双模式 UI 与主题</span></a>
 
     <div class="side-label">核心手册</div>
-    <a class="side-link" href="#commands"><span>指令速查</span><span class="side-num">57</span></a>
-    <a class="side-link" href="#modules"><span>功能模块</span><span class="side-num">45</span></a>
+    <a class="side-link" href="#commands"><span>指令速查</span><span class="side-num">65</span></a>
+    <a class="side-link" href="#modules"><span>功能模块</span><span class="side-num">50</span></a>
     <a class="side-link" href="#features"><span>重点系统教程</span></a>
 
     <div class="side-label">进阶与运维</div>
     <a class="side-link" href="#webui"><span>WebUI 与推送</span></a>
-    <a class="side-link" href="#perms"><span>权限与 PAPI</span><span class="side-num">5 / 18</span></a>
+    <a class="side-link" href="#perms"><span>权限与 PAPI</span><span class="side-num">6 / 24</span></a>
     <a class="side-link" href="#faq"><span>迁移、更新与 FAQ</span></a>
   </nav>
 
@@ -878,19 +916,20 @@
     <div class="hero" id="overview">
       <div class="eyebrow">✦ 作者 I IKUN2004 · 六核心原生兼容</div>
       <h1>一站式 Minecraft Java <span>基础核心插件</span></h1>
-      <p class="hero-lead">单一轻量 JAR 替代十余个零散基础插件。原生支持 Paper 1.21.6+ Dialog 表单与 27 格主题箱子双模式交互、3 套哑光高定材质包、45 个可热开关模块、离线奖励邮箱、防刷物跨服同步与内置 WebUI 控制台。</p>
+      <p class="hero-lead">单一轻量 JAR 替代十余个零散基础插件。原生支持 Paper 1.21.6+ Dialog 表单与 27 格主题箱子双模式交互、3 套哑光高定材质包、50 个可热开关模块、65 条统一 ik* 指令、好友与无损经验银行、120 题每日随机任务、离线奖励邮箱、免 Redis 跨服与双层快照回档及内置 WebUI 控制台。</p>
       <div class="hero-metrics">
-        <div class="metric"><strong>45</strong><span>可热开关模块</span></div>
-        <div class="metric"><strong>57</strong><span>统一 ik* 指令</span></div>
-        <div class="metric"><strong>3 套</strong><span>84 图标哑光主题</span></div>
-        <div class="metric"><strong>18 / 5</strong><span>PAPI 变量 / 权限</span></div>
+        <div class="metric"><strong>50</strong><span>可热开关模块</span></div>
+        <div class="metric"><strong>65</strong><span>统一 ik* 指令</span></div>
+        <div class="metric"><strong>3 套</strong><span>89 图标哑光主题</span></div>
+        <div class="metric"><strong>24 / 120</strong><span>PAPI 变量 / 每日任务</span></div>
       </div>
       <div class="core-strip">
         <span class="pill-meta">MC 1.20.4 – 1.21.11 / 26.x</span>
         <span class="pill-meta">Java 21+</span>
         <span class="pill-meta">Spigot · Paper · Purpur · PufferFish · Leaves · Folia</span>
-        <span class="pill-meta">Vault / PAPI 自动联动</span>
+        <span class="pill-meta">Vault / PAPI / Floodgate 自动联动</span>
       </div>
+      <div class="showcase-wrap"><figure class="showcase-fig"><img src="images/IKEssentials-v1.3.0-Card-Overview.png" alt="IKEssentials v1.3.0 总览与运行环境规格" loading="lazy" onclick="openLightbox(this.src, this.alt)" /><figcaption><span>IKEssentials v1.3.0 总览与运行环境规格</span><span>点击放大预览</span></figcaption></figure></div>
     </div>
 
     <!-- Install -->
@@ -901,7 +940,7 @@
         <div class="step-card">
           <div class="step-num">1</div>
           <h3>放入核心插件</h3>
-          <p>确认服务端为 Java 21+，将 <code class="inline">IKEssentials-1.2.0.jar</code> 放入 <code class="inline">plugins/</code> 目录并启动生成配置文件。</p>
+          <p>确认服务端为 Java 21+，将 <code class="inline">IKEssentials-1.3.0.jar</code> 放入 <code class="inline">plugins/</code> 目录并启动生成配置文件。</p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
@@ -946,16 +985,17 @@ timeout-ms: 6000</pre>
           </ul>
         </div>
       </div>
+    <div class="showcase-wrap"><figure class="showcase-fig"><img src="images/IKEssentials-v1.3.0-Card-DualUI.png" alt="Paper 原生 Dialog 表单与传统箱子双界面对比" loading="lazy" onclick="openLightbox(this.src, this.alt)" /><figcaption><span>Paper 原生 Dialog 表单与传统箱子双界面对比</span><span>点击放大预览</span></figcaption></figure><figure class="showcase-fig"><img src="images/IKEssentials-v1.3.0-Icons-Showcase.png" alt="89 枚 32×32 独立自定义图标（三套主题实包直出）" loading="lazy" onclick="openLightbox(this.src, this.alt)" /><figcaption><span>89 枚 32×32 独立自定义图标（三套主题实包直出）</span><span>点击放大预览</span></figcaption></figure></div>
     </section>
 
-    <!-- 57 Commands -->
+    <!-- 65 Commands -->
     <section id="commands">
-      <h2 class="sec-title">全量 57 条指令速查</h2>
+      <h2 class="sec-title">全量 65 条指令速查</h2>
       <p class="sec-sub">全部统一 <code class="inline">ik</code> 前缀零冲突；点击左侧指令胶囊即可一键复制。</p>
       <div class="controls">
         <input class="input-box" id="cmdSearch" type="text" placeholder="筛选指令或关键词（如 /ikmail、/iksync、/ikland、改名、禁言）..." />
         <div class="tabs" id="cmdTabs">
-          <button class="tab-btn active" data-cat="all" type="button">全部 (57)</button>
+          <button class="tab-btn active" data-cat="all" type="button">全部 (65)</button>
           <button class="tab-btn" data-cat="核心" type="button">核心</button>
           <button class="tab-btn" data-cat="保护" type="button">保护</button>
           <button class="tab-btn" data-cat="传送" type="button">传送</button>
@@ -979,12 +1019,13 @@ timeout-ms: 6000</pre>
 
     <!-- 45 Modules -->
     <section id="modules">
-      <h2 class="sec-title">45 大核心模块（支持热开关）</h2>
+      <h2 class="sec-title">50 大核心模块（支持热开关）</h2>
+      <div class="showcase-wrap"><figure class="showcase-fig"><img src="images/IKEssentials-v1.3.0-Card-ModulesWebUI.png" alt="游戏内 Dialog 表单与 WebUI 双端模块热开关" loading="lazy" onclick="openLightbox(this.src, this.alt)" /><figcaption><span>游戏内 Dialog 表单与 WebUI 双端模块热开关</span><span>点击放大预览</span></figcaption></figure></div>
       <p class="sec-sub">在 <code class="inline">config.yml</code>、<code class="inline">/ikmenu modules</code> 或 WebUI 后台随时启停，无需重启。</p>
       <div class="controls">
         <input class="input-box" id="modSearch" type="text" placeholder="搜索模块键名或说明..." />
         <div class="tabs" id="modTabs">
-          <button class="tab-btn active" data-stage="all" type="button">全部 (45)</button>
+          <button class="tab-btn active" data-stage="all" type="button">全部 (50)</button>
           <button class="tab-btn" data-stage="传送" type="button">传送 (8)</button>
           <button class="tab-btn" data-stage="经济" type="button">经济 (13)</button>
           <button class="tab-btn" data-stage="运维" type="button">运维 (12)</button>
@@ -998,6 +1039,7 @@ timeout-ms: 6000</pre>
     <!-- Feature Deep Dive -->
     <section id="features">
       <h2 class="sec-title">重点特色系统</h2>
+      <div class="showcase-wrap two-col"><figure class="showcase-fig"><img src="images/IKEssentials-v1.3.0-Card-TeleportTools.png" alt="全能传送中心与高频生存工具（RTP / 死亡日志 / 渐变改名 / 坐下）" loading="lazy" onclick="openLightbox(this.src, this.alt)" /><figcaption><span>全能传送中心与高频生存工具（RTP / 死亡日志 / 渐变改名 / 坐下）</span><span>点击放大预览</span></figcaption></figure><figure class="showcase-fig"><img src="images/IKEssentials-v1.3.0-Card-EconomyLand.png" alt="官方系统商店、分级存息银行与可视化区块领地" loading="lazy" onclick="openLightbox(this.src, this.alt)" /><figcaption><span>官方系统商店、分级存息银行与可视化区块领地</span><span>点击放大预览</span></figcaption></figure><figure class="showcase-fig"><img src="images/IKEssentials-v1.3.0-Card-SocialQuestExp.png" alt="双向好友互传、无损经验银行与 120 题每日随机任务" loading="lazy" onclick="openLightbox(this.src, this.alt)" /><figcaption><span>双向好友互传、无损经验银行与 120 题每日随机任务</span><span>点击放大预览</span></figcaption></figure><figure class="showcase-fig"><img src="images/IKEssentials-v1.3.0-Card-BackupCluster.png" alt="双层快照可视化回档与免 Redis 跨服传送中心" loading="lazy" onclick="openLightbox(this.src, this.alt)" /><figcaption><span>双层快照可视化回档与免 Redis 跨服传送中心</span><span>点击放大预览</span></figcaption></figure></div>
       <p class="sec-sub">精选 5 个最核心的玩法、防熊与跨服系统，点击标签快速切换。</p>
       <div class="tabs" id="featTabs" style="margin-bottom:14px;">
         <button class="tab-btn active" data-panel="p-land" type="button">区块领地与防熊</button>
@@ -1050,10 +1092,10 @@ timeout-ms: 6000</pre>
             <button class="btn-copy" data-copy-el="codeSync" type="button">复制</button>
           </div>
           <pre id="codeSync">modules:
-  cross-server-sync: true
+  cross-server-sync: true # 群组服【每个参与同步的子服】都必须设为 true（或游戏内输入 /iksync on）
 
 database:
-  type: "MYSQL" # 单服免MySQL用 SQLITE；群组跨服改为 MYSQL
+  type: "MYSQL" # 单服免MySQL用 SQLITE；群组跨服所有子服统一改为 MYSQL 并连同一个库
   table-prefix: "ik_"
   mysql:
     host: "127.0.0.1"
@@ -1063,9 +1105,9 @@ database:
     password: "your_password"
 
 cross-server-sync:
-  server-id: "survival-1"
+  server-id: "survival-1" # 每个子服保持唯一（如 lobby-1 / survival-1）
   sync:
-    inventory: true
+    inventory: true       # 背包同步开关（也可游戏内输入 /iksync inv on|off 实时切换）
     enderchest: true
   ik-ecosystem:
     sync-economy: true
@@ -1073,26 +1115,27 @@ cross-server-sync:
     sync-title: true
 
 hub:
-  cross-server-target: "lobby"
-  is-hub-server: false
-  teleport-to-hub-on-join: false</pre>
-      </div>
-      <div style="margin-top:16px;padding:14px 18px;border-radius:10px;border:1px solid #f59e0b;background:rgba(245,158,11,0.12);">
-        <div style="font-weight:700;color:#fbbf24;margin-bottom:8px;">⚠️ 群组服跨服同步必读注意事项（避坑清单）</div>
-        <ol style="margin:0;padding-left:20px;line-height:1.8;font-size:14px;">
-          <li>两台子服都必须执行 <code class="inline">/iksync on</code> 开启总开关，可用 <code class="inline">/iksync inv on|off</code> 单独开关背包；</li>
-          <li>装有 AuthMe 必须在 <code class="inline">AuthMe/config.yml</code> 将 <code class="inline">protectInventoryBeforeLogin</code> 设为 <code class="inline">false</code> 防登录后覆盖背包；</li>
-          <li>所有子服统一使用同一个 MySQL 库与 <code class="inline">table-prefix</code> 且 <code class="inline">server-id</code> 唯一；</li>
-          <li>Velocity/BungeeCord 统一 UUID 转发模式；</li>
-          <li>用 <code class="inline">/iksync debug 玩家名</code> 一键排查。</li>
-        </ol>
-      </div>
+  cross-server-target: "lobby" # 子服填写代理端的主城服名；主城服留空
+  is-hub-server: false         # 仅主城服设为 true
+  teleport-to-hub-on-join: false # 仅主城服设为 true（切回主城自动落到 /iksethub 坐标）</pre>
+        </div>
+        <div style="margin-top:14px;padding:14px 16px;border-radius:10px;border:1px solid rgba(245,158,11,.35);background:rgba(245,158,11,.08);">
+          <div style="font-weight:700;color:#f59e0b;margin-bottom:8px;">⚠ 群组服跨服同步必读注意事项（避坑清单）</div>
+          <ol style="margin:0;padding-left:20px;line-height:1.75;font-size:13.5px;">
+            <li><strong>两台子服都必须开启总开关</strong>：<code class="inline">modules.cross-server-sync</code> 默认为 <code class="inline">false</code>。只配好 MySQL 不开总开关时数据库不会报错，但不会同步背包。请在主城服与所有生存子服各执行一次 <code class="inline">/iksync on</code>，如需单独控制背包可使用 <code class="inline">/iksync inv on|off</code>。</li>
+            <li><strong>装有 AuthMe 登录插件务必防覆盖</strong>：AuthMe 默认开启 <code class="inline">protectInventoryBeforeLogin: true</code>，会在玩家 <code class="inline">/login</code> 后用本地旧缓存把刚同步过来的跨服背包覆盖掉。请在 <code class="inline">plugins/AuthMe/config.yml</code> 中将其改为 <code class="inline">false</code> 并重载/重启。</li>
+            <li><strong>核对同库、同前缀、不同 server-id</strong>：确认所有子服的 <code class="inline">database.type</code> 都是 <code class="inline">MYSQL</code>（不能一边 SQLite 一边 MySQL），且连接同一数据库与相同 <code class="inline">table-prefix</code>，同时各子服 <code class="inline">server-id</code> 唯一。</li>
+            <li><strong>确保两服玩家 UUID 一致</strong>：Velocity / BungeeCord 群组请统一转发模式（Velocity 推荐 <code class="inline">modern</code>），避免同一玩家在两服生成不同 UUID 导致读不到数据。</li>
+            <li><strong>一键定位问题</strong>：在两个子服分别执行 <code class="inline">/iksync debug 玩家名</code>，即可一键检查总开关、背包开关、数据库引擎、玩家 UUID、数据库记录大小、锁状态及 AuthMe 冲突。</li>
+          </ol>
+        </div>
       </div>
     </section>
 
     <!-- WebUI -->
     <section id="webui">
       <h2 class="sec-title">WebUI 网页后台与消息推送</h2>
+      <div class="showcase-wrap"><figure class="showcase-fig"><img src="images/IKEssentials-v1.3.0-Card-WebUI.png" alt="零依赖内置 WebUI 网页控制台（查包回档 / 扫地白名单 / 经济调参 / 侧边栏样式）" loading="lazy" onclick="openLightbox(this.src, this.alt)" /><figcaption><span>零依赖内置 WebUI 网页控制台（查包回档 / 扫地白名单 / 经济调参 / 侧边栏样式）</span><span>点击放大预览</span></figcaption></figure></div>
       <p class="sec-sub">默认监听 <code class="inline">127.0.0.1:8099</code>，首次启动自动生成 16 位随机 Token（<code class="inline">/ikwebui status</code> 查看）。</p>
       <div class="code-block">
         <div class="code-top">
@@ -1127,7 +1170,7 @@ webhook:
 
     <!-- Permissions & PAPI -->
     <section id="perms">
-      <h2 class="sec-title">权限节点（5）与 PlaceholderAPI（18）</h2>
+      <h2 class="sec-title">权限节点与 PlaceholderAPI（24）</h2>
       <p class="sec-sub">极简 5 节点开箱即用；点击任意 PAPI 变量即可一键复制。</p>
       <div class="table-card" style="margin-bottom:16px;">
         <div class="table-scroll">
@@ -1163,7 +1206,7 @@ webhook:
             <span>执行 /ikupdate download 并重启后，JAR 文件名还是 1.0.0 正常吗？</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="faq-body"><div class="faq-inner"><p>完全正常。Spigot / Paper 的 <code class="inline">plugins/update/</code> 热替换机制会保留旧文件名，只要控制台启动横幅显示 <code class="inline">IKEssentials (IK基础核心) v1.2.0</code> 即已成功升级；如需美观，关服后手动重命名 JAR 即可。</p></div></div>
+          <div class="faq-body"><div class="faq-inner"><p>完全正常。Spigot / Paper 的 <code class="inline">plugins/update/</code> 热替换机制会保留旧文件名，只要控制台启动横幅显示 <code class="inline">IKEssentials (IK基础核心) v1.3.0</code> 即已成功升级；如需美观，关服后手动重命名 JAR 即可。</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button">
@@ -1198,13 +1241,13 @@ webhook:
             <span>数据库连上没有报错，为什么切服后背包没有同步过来？</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="faq-body"><div class="faq-inner"><p>请按顺序排查以下几点：① 使用 <code class="inline">/iksync debug</code> 一键排查同步状态与报错信息；② 确认两台子服都已执行 <code class="inline">/iksync on</code> 开启跨服同步总开关（且背包子开关未被关闭）；③ 如果安装了 AuthMe，必须在 <code class="inline">AuthMe/config.yml</code> 中将 <code class="inline">protectInventoryBeforeLogin</code> 设为 <code class="inline">false</code>，防止登录后覆盖背包；④ 确认所有子服的数据库配置一致（同一个 MySQL 库和 <code class="inline">table-prefix</code>，且 <code class="inline">server-id</code> 唯一）；⑤ 确认 Velocity/BungeeCord 转发模式配置正确，确保玩家跨服后的 UUID 一致。</p></div></div>
+          <div class="faq-body"><div class="faq-inner"><p>请先在两个子服分别执行 <code class="inline">/iksync debug 你的游戏名</code> 一键排查，最常见原因有 4 点：① 有至少一个子服未开启总开关（默认 <code class="inline">modules.cross-server-sync: false</code>，在两边各输入一次 <code class="inline">/iksync on</code> 即可）；② 服务端装有 <strong>AuthMe</strong>，需在 <code class="inline">AuthMe/config.yml</code> 中将 <code class="inline">protectInventoryBeforeLogin</code> 设为 <code class="inline">false</code>，否则登录后会用旧缓存覆盖同步好的背包；③ 两服数据库类型/库名/表前缀不一致；④ 代理端 UUID 转发未统一导致两服 UUID 不同。</p></div></div>
         </div>
       </div>
     </section>
 
     <footer>
-      <span>IKEssentials（IK基础核心）v1.2.0 · Author: I IKUN2004</span>
+      <span>IKEssentials（IK基础核心）v1.3.0 · Author: I IKUN2004</span>
       <span>按 Ctrl + K 可随时全局搜索指令与模块</span>
     </footer>
   </main>
@@ -1222,6 +1265,7 @@ webhook:
   </div>
 </div>
 
+<div class="lightbox-backdrop" id="lightboxModal" onclick="this.classList.remove('open')"><img id="lightboxImg" src="" alt="" /></div>
 <div class="toast" id="toast">已复制</div>
 
 <script>
@@ -1282,7 +1326,15 @@ const COMMANDS = [
   ['/iknotice','<list|add|remove|send|toggle>','管理全服定时公告与立即广播','治理','admin'],
   ['/ikcontrol','<freeze|unfreeze|blind|kick> <玩家>','冻结、解冻、致盲或踢出违规玩家','治理','admin'],
   ['/ikstop','[自定义提示]','以自定义美化提示语安全保存并关闭服务器','治理','admin'],
-  ['/iksync','<on|off|toggle|inv [on|off]|status|debug [玩家]|save|unlock|reload>','跨服同步总开关、背包子开关、一键诊断、状态查询、手动保存与强制解锁','治理','admin']
+  ['/iksync','<on|off|toggle|inv [on|off]|status|debug [玩家]|save|unlock|reload>','跨服同步总开关、背包子开关、一键诊断、状态查询、手动保存与强制解锁','治理','admin'],
+  ['/iktp','<玩家> [目标]','管理员直传玩家至目标玩家或坐标（支持跨服查服）','传送','admin'],
+  ['/ikfriend','[add|accept|deny|remove|tp|toggle|list]','双向好友系统：申请、在线提醒、好友互传与免打扰','社交','use'],
+  ['/ikexp','[bottle|deposit|withdraw|gui]','原版精确公式 100% 无损经验瓶封装与个人经验银行','经济','use'],
+  ['/ikquest','[claim|reroll|gui]','120 题每日随机任务面板、领取奖励与满勤宝箱','社交','use'],
+  ['/ikmsg','<玩家> <消息>','跨服/本服私聊消息（免 Redis，基于 MySQL 同步）','社交','use'],
+  ['/ikr','<消息>','快捷回复上一条私聊消息（支持跨服回复）','社交','use'],
+  ['/ikrollback','[玩家]','打开可视化玩家历史快照列表，支持 54 格箱子预览与精准/全量回档','治理','admin'],
+  ['/ikbackup','[player|create|list|rollback|restore]','双层备份与可视化回档：玩家背包54格预览回档（支持在线/离线）与插件数据热备恢复','治理','admin']
 ];
 
 const MODULES = [
@@ -1319,6 +1371,7 @@ const MODULES = [
   ['suicide','运维','一键自杀脱困指令'],
   ['admin-control','运维','管理员单点风控：冻结、解冻、致盲与踢出'],
   ['cross-server-sync','运维','防刷物跨服背包同步：CAS 锁、22 事件冻结与可选 IK 生态联动'],
+  ['backup-rollback','运维','双层备份与回档：死亡/跨服/定时玩家快照、54格预览回档与插件数据热备恢复'],
   ['webui','监控','内置 HTTP 控制台（8099）与 /packs/ 材质包托管'],
   ['sidebar-tab','监控','侧边栏计分板（/ikboard 开关）与 Tab 美化'],
   ['bstats','监控','bStats 匿名统计（默认关闭，按需开启）'],
@@ -1330,6 +1383,10 @@ const MODULES = [
   ['titles','治理','五端同步炫彩称号（聊天/头顶/Tab/侧边栏/PAPI）'],
   ['grave','治理','死亡墓碑封存装备 30 分钟，防岩浆与清扫销毁'],
   ['sit-rename','治理','随处坐下（含楼梯）+ 双模式 8 款渐变改名 + Lore'],
+  ['friends','社交','双向好友申请、在线提醒、30 秒冷却好友互传与免打扰开关'],
+  ['exp-bank','经济','原版公式 100% 无损经验瓶封装与个人经验银行（最高 500 万 XP）'],
+  ['daily-quests','社交','120 道独立任务题库（120 枚不重复原版图标）、每日 5 题与满勤宝箱'],
+  ['cross-chat','社交','免 Redis 跨服公屏聊天与私聊（/ikmsg /ikr），基于 MySQL 同步'],
   ['land','治理','16×16 区块领地、8 项权限开关与 1.21+ 全套防熊']
 ];
 
@@ -1351,7 +1408,13 @@ const PAPI = [
   ['%ik_land_owner%','脚下区块领地归属者'],
   ['%ik_land_count%','玩家已圈占领地区块数'],
   ['%ik_mail_unread%','当前未读离线邮件与待领奖励数量'],
-  ['%ik_sync_status%','跨服背包同步实时状态（LOCAL / READY / LOADING / SAVING）']
+  ['%ik_sync_status%','跨服背包同步实时状态（LOCAL / READY / LOADING / SAVING）'],
+  ['%ik_friends%','好友总数'],
+  ['%ik_friends_online%','当前在线好友数'],
+  ['%ik_exp_bank%','经验银行当前存入的总经验值'],
+  ['%ik_quest_done%','今日已完成每日任务数'],
+  ['%ik_quest_total%','今日每日任务总数'],
+  ['%ik_server%','当前子服名称（跨服配置项）']
 ];
 
 const GRADIENTS = [
@@ -1373,6 +1436,13 @@ function esc(s) {
   return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 
+function openLightbox(src, alt) {
+  const m = document.getElementById('lightboxModal');
+  const i = document.getElementById('lightboxImg');
+  if (!m || !i) return;
+  i.src = src; i.alt = alt || '';
+  m.classList.add('open');
+}
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
