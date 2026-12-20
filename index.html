@@ -227,7 +227,7 @@
   .shell {
     position: relative;
     z-index: 1;
-    max-width: 1320px;
+    max-width: 1680px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 236px minmax(0, 1fr);
@@ -292,7 +292,7 @@
   /* Content */
   .content {
     padding: 40px 48px 96px;
-    max-width: 960px;
+    max-width: 1320px;
     min-width: 0;
   }
 
@@ -329,7 +329,7 @@
   .hero-lead {
     font-size: 15.5px;
     color: var(--text-2);
-    max-width: 680px;
+    max-width: 960px;
     margin-bottom: 24px;
   }
   .hero-metrics {
@@ -827,7 +827,7 @@
 
   /* v1.3.0 Showcase Cards & Lightbox */
   .showcase-wrap { margin: 20px 0 24px; display: grid; gap: 18px; }
-  .showcase-wrap.two-col { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .showcase-wrap.two-col { grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); }
   .showcase-fig {
     margin: 0;
     border-radius: 18px;
@@ -861,6 +861,33 @@
     border-radius: 14px;
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
   }
+
+
+  .buy-banner {
+    margin: 18px 0 22px;
+    padding: 18px 22px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  }
+  .buy-info { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 14.5px; color: var(--text-2); }
+  .buy-price { font-size: 22px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+  .buy-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .buy-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+    text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text-1); transition: all .15s ease;
+  }
+  .buy-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .buy-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .buy-btn.primary:hover { filter: brightness(1.06); color: #fff; }
 
 </style>
 </head>
